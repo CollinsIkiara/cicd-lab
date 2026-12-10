@@ -11,6 +11,12 @@ on:
 permissions:
   contents: read
 
+# Stops older runs of this workflow on the same branch or PR so only the latest change runs.
+concurrency:
+  # Keeps runs separate per workflow and branch/PR so different branches do not block each other.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     name: Verify
